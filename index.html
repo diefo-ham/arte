@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Arte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, quiet, nothing shouting
+   IDEA a cuaderno de repaso: the exam sheet itself, with a margin that shows answers or reasoning
+   PICTURE the exam is the picture; small hand-drawn glyphs and a stair model in Entender
+   COLOUR pale sage ground, off-white cards, deep green ink for actions, one gold for the correct mark
+   TYPE Literata headings + Instrument Sans text (Portal style)
+   LAYOUT one reading column (max 820px); tabs + switch on top; stacks naturally on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#e8eee6,#0f1611);--card:light-dark(#fbfbf7,#172019);--ink:light-dark(#1a2a1f,#e2eae3);
+--mute:light-dark(#5a6b5f,#9db0a2);--green:light-dark(#1e5a38,#86c9a2);--on:light-dark(#fff,#0f1611);
+--tint:light-dark(#e2ece3,#1e2b22);--line:light-dark(#d3ddd3,#2b392f);--gold:light-dark(#8a6212,#dcb662);--gtint:light-dark(#f6efdc,#2b2616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,6vw,44px)}
+h2{font-size:clamp(22px,3.6vw,26px)}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(16px,4vw)}
+header{padding:36px 0 14px}
+.epi{margin:8px 0 0;color:var(--mute);font-family:Literata,Georgia,serif;font-style:italic;font-size:17px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+nav a{padding:10px 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:var(--card);box-shadow:0 1px 2px rgba(20,50,30,.08),0 4px 14px rgba(20,50,30,.06);color:var(--green)}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);padding:10px 0}
+.seg{display:flex;background:var(--tint);border-radius:999px;padding:4px;gap:4px;max-width:440px}
+.seg button{flex:1;border:0;background:none;color:var(--ink);font:500 15px "Instrument Sans",sans-serif;padding:10px 12px;border-radius:999px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--green);color:var(--on)}
+.hint{color:var(--mute);font-size:14px;margin:8px 4px 0}
+section.part{margin:26px 0 10px}
+.part>p{color:var(--mute);margin:6px 0 14px}
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(20,50,30,.06),0 6px 18px rgba(20,50,30,.05);padding:20px clamp(16px,3vw,24px);margin:12px 0}
+.q h3{font:600 17px/1.45 "Instrument Sans",sans-serif;letter-spacing:0;display:flex;gap:10px}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--green);display:inline-grid;place-items:center;font-size:14px}
+.ans,.why{margin-top:12px;padding-left:38px}
+.ans p,.why p{margin:0 0 8px}
+.ans{border-left:0}
+.why p{color:var(--ink)}
+.lab{color:var(--green);font-weight:600}
+body[data-mode=a] .why,body[data-mode=r] .ans{display:none}
+body[data-mode=r] .only-a,body[data-mode=a] .only-r{display:none}
+.opts{display:grid;gap:6px;margin-top:12px;padding-left:38px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.opt.ok{border-color:var(--gold);background:var(--gtint)}
+.opt.ok b::after{content:" ✓";color:var(--gold)}
+.opt small{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+body[data-mode=a] .opt small{display:none}
+body[data-mode=r] .opt:not(.ok){opacity:.85}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px 18px;margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+.keys b{color:var(--green)}
+.frida{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.frida span{color:var(--mute)}
+/* Entender */
+.unit h2{margin-bottom:4px}
+.one{color:var(--mute);margin:0 0 14px}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.tile{background:var(--tint);border-radius:12px;padding:14px}
+.tile svg{width:44px;height:44px;color:var(--green);display:block;margin-bottom:6px}
+.tile h4{margin:0 0 2px;font:600 16px "Instrument Sans",sans-serif}
+.tile p{margin:0;font-size:15px}
+.tile .who{color:var(--mute);font-size:14px;margin-top:4px}
+.ana{border-left:3px solid var(--green);padding:4px 0 4px 14px;margin:14px 0 4px}
+.ana p{margin:0}
+.line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;position:relative;margin-top:6px}
+.line::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:2px;background:var(--line)}
+.stop{position:relative;text-align:center}
+.stop .dot{width:68px;height:68px;margin:0 auto 8px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;color:var(--green)}
+.stop svg{width:40px;height:40px}
+.stop h4{margin:0;font:600 15px "Instrument Sans",sans-serif}
+.stop p{margin:2px 0 0;font-size:14px;color:var(--mute);line-height:1.4}
+dl.terms{margin:14px 0 0;display:grid;gap:8px}
+dl.terms div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px}
+dl.terms dt{font-weight:600}
+dl.terms dd{margin:0}
+.stairs{display:grid;gap:8px;margin-top:8px}
+.step{background:var(--tint);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px}
+.step b{font-family:Literata,Georgia,serif;font-size:17px;color:var(--green)}
+.step p{margin:0;font-size:15px}
+.step p+p{color:var(--mute);margin-top:2px}
+@media(min-width:700px){.step:nth-child(2){margin-left:5%}.step:nth-child(3){margin-left:10%}.step:nth-child(4){margin-left:15%}.step:nth-child(5){margin-left:20%}.step:nth-child(6){margin-left:25%}}
+/* Repasar */
+.prog{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line);margin:8px 0 6px}
+.prog i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.fc{min-height:300px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px}
+.fc .front{font-family:Literata,Georgia,serif;font-size:clamp(22px,4vw,28px);line-height:1.25}
+.fc .back{font-size:17px;max-width:560px;margin:0 auto}
+.fc .count{color:var(--mute);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{border:0;border-radius:10px;padding:12px 20px;min-height:44px;font:500 16px "Instrument Sans",sans-serif;cursor:pointer;background:var(--green);color:var(--on)}
+.btn.soft{background:var(--tint);color:var(--ink)}
+.btn.link{background:none;color:var(--mute);text-decoration:underline;padding:8px}
+footer{color:var(--mute);font-size:14px;padding:30px 0 50px}
+@media(max-width:600px){.ans,.why,.opts{padding-left:0}.line{grid-template-columns:minmax(0,1fr);gap:12px}.line::before{display:none}.stop{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;text-align:left;align-items:center}.stop .dot{width:56px;height:56px;margin:0}.stop svg{width:34px;height:34px}dl.terms div,.step{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:no-preference){.fc{transition:opacity .2s}}
+</style>
+</head>
+<body data-mode="a">
+<div class="wrap">
+<header>
+  <h1>Guía de Arte</h1>
+  <p class="epi">“El arte no es lo que ves, es lo que aprendes a mirar.”</p>
+  <nav aria-label="Secciones">
+    <a href="#examen" data-v="examen">Examen</a>
+    <a href="#entender" data-v="entender">Entender</a>
+    <a href="#repasar" data-v="repasar">Repasar</a>
+  </nav>
+</header>
+
+<main>
+<div id="v-examen" class="view">
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Qué mostrar">
+      <button id="m-a" data-m="a" aria-pressed="true">Respuestas</button>
+      <button id="m-r" data-m="r" aria-pressed="false">Razonamiento</button>
+    </div>
+    <p class="hint only-a">Respuestas cortas, como las escribiría un alumno.</p>
+    <p class="hint only-r">Cómo llegar a cada respuesta: qué buscar, por qué, y dónde está la trampa.</p>
+  </div>
+  <div id="exam"></div>
+</div>
+
+<div id="v-entender" class="view" hidden></div>
+
+<div id="v-repasar" class="view" hidden>
+  <section class="part">
+    <h2>Repaso espaciado</h2>
+    <p>Las tarjetas que fallas regresan a las pocas vueltas. Las que sabes suben de nivel y aparecen cada vez menos. Tu navegador recuerda tu avance.</p>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <div class="card fc" id="fc" aria-live="polite"></div>
+</div>
+</main>
+
+<footer>Basada en los apuntes de clase, el examen de repaso y el proyecto del museo. Las imágenes de las obras no se incluyen: búscalas por su nombre.</footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+
+/* ---------- Examen ---------- */
+const P1=[
+{q:`Explica por qué una obra puede ser reconocida como artística por una sociedad y no ser considerada arte por otra.`,
+a:[`Porque cada sociedad decide qué es arte según sus valores, su época y sus instituciones (museos, críticos, escuelas). Lo que para un pueblo es un objeto religioso o de uso diario, para otro puede ser una obra de museo.`,
+`Por ejemplo, las máscaras rituales mesoamericanas se hacían para ceremonias y hoy se exhiben como arte. También pasa al revés: la <i>Fuente</i> de Duchamp (un urinario, 1917) fue rechazada al principio y hoy está en la historia del arte.`],
+r:[[`Idea clave`,`El arte es un acuerdo, no una etiqueta fija. Lo deciden el juicio estético de la gente y las instituciones de cada época y cultura. Es la pregunta de la Unidad 1: ¿quién decide qué es arte?`],
+[`Analogía`,`Un billete vale porque una sociedad acuerda que vale. En otro país, ese mismo papel no compra nada.`],
+[`Cómo armarla`,`Idea (depende de la sociedad) + por qué (valores, instituciones, época) + un ejemplo. Si mencionas la hegemonía cultural, cuando los criterios de una cultura se imponen sobre otras, la respuesta sube de nivel.`]]},
+{q:`¿Cuál es la diferencia entre Arte Canónico y Arte Popular?`,
+a:[`El arte canónico es el que las instituciones (museos, academias, libros de historia) reconocen como importante, como la <i>Mona Lisa</i>. El arte popular nace de las tradiciones, la identidad y los saberes de una comunidad, como los alebrijes o el papel picado.`,
+`La diferencia está en quién le da valor: en el canónico, las instituciones; en el popular, la propia comunidad.`],
+r:[[`Pista`,`Piden una diferencia, así que necesitas dos definiciones y una frase que las compare.`],
+[`Analogía`,`El canónico es la lista de lecturas obligatorias de la escuela. El popular son las recetas de tu abuela: nadie las oficializó, pero toda la familia las conoce y las cuida.`],
+[`Trampa`,`Popular no quiere decir famoso. Un cuadro famosísimo sigue siendo canónico.`]]},
+{q:`Menciona dos aspectos de una Sociedad que podemos conocer mediante sus Manifestaciones Artísticas.`,
+a:[`1) Sus creencias religiosas: el arte egipcio muestra que creían en la vida después de la muerte (pirámides, tumbas pintadas).`,
+`2) Cómo se organizaba el poder: el arte romano servía como propaganda para legitimar al emperador (arcos de triunfo, estatuas).`],
+r:[[`Idea`,`El arte funciona como el diario de una civilización. No podemos hablar con ellos, pero lo que hicieron nos dice qué les importaba.`],
+[`Otros válidos`,`Su vida cotidiana, su economía, su relación con la naturaleza, sus valores (los griegos ponían al ser humano en el centro).`],
+[`Cómo armarla`,`Aspecto + civilización + obra de ejemplo. Dos veces.`]]},
+{q:`¿Qué es la Cosmovisión en el Arte Mesoamericano?`,
+a:[`Es la manera en que los pueblos mesoamericanos entendían el universo, el tiempo, los dioses y su relación con la naturaleza, y cómo la representaban en su arte y su arquitectura.`,
+`Por ejemplo, en Chichén Itzá, durante los equinoccios, la sombra de la pirámide de Kukulcán forma una serpiente que baja por la escalera. La Piedra del Sol muestra su idea del tiempo como algo cíclico.`],
+r:[[`Desarma la palabra`,`Cosmo (universo) + visión (manera de ver) = la manera de ver el universo.`],
+[`Analogía`,`Sus edificios eran un calendario y un mapa del cielo hechos de piedra.`],
+[`No puede faltar`,`Tiempo cíclico: todo vuelve a empezar, como las estaciones del año.`]]},
+{q:`Explica qué función tenía el arte en la Edad Media. Menciona un ejemplo de cómo se utilizaba para representar la religión.`,
+a:[`En la Edad Media el arte servía sobre todo para enseñar la religión cristiana. Como la mayoría de la gente no sabía leer, las imágenes contaban las historias de la Biblia.`,
+`Por ejemplo, los vitrales de las catedrales góticas, como Notre-Dame de París, narraban escenas bíblicas con luz y color.`],
+r:[[`Pista`,`“Función” significa para qué servía.`],
+[`Analogía`,`Los vitrales eran un cómic de la Biblia para quienes no sabían leer.`],
+[`Conexión`,`Como en Egipto, el arte estaba al servicio de la religión. Cambia la religión; la función se parece.`]]},
+{q:`Menciona a tres artistas importantes del Renacimiento que transformaron la manera de representar al ser humano y la belleza.`,
+a:[`Leonardo da Vinci, Miguel Ángel y Rafael. Estudiaron la anatomía, la proporción y la perspectiva para representar al ser humano de forma realista e ideal.`,
+`Ejemplos: el <i>Hombre de Vitruvio</i> de Leonardo, el <i>David</i> de Miguel Ángel y <i>La escuela de Atenas</i> de Rafael.`],
+r:[[`Conexión`,`Renacimiento = “volver a nacer” de la idea griega: el ser humano es la medida de todas las cosas (pregunta 9 de la Parte III).`],
+[`Truco de memoria`,`Tres de las cuatro Tortugas Ninja. La cuarta, Donatello, también fue escultor del Renacimiento y es igual de válida.`],
+[`Para sumar`,`Di qué cambiaron, no solo los nombres: cuerpos con anatomía real, proporción y perspectiva.`]]},
+{q:`¿Qué significa que las Vanguardias artísticas rompieron con las reglas tradicionales del arte? Menciona una transformación que introdujeron.`,
+a:[`Significa que los artistas dejaron de copiar la realidad tal como se ve (con perspectiva, colores reales y proporciones correctas) y empezaron a experimentar para expresar emociones, ideas o sueños.`,
+`Una transformación fue la del Cubismo: Picasso pintaba un objeto desde varios puntos de vista al mismo tiempo, fragmentado en formas geométricas.`],
+r:[[`Qué reglas`,`Las del Renacimiento: perspectiva desde un solo punto, proporción, colores parecidos a los reales. Cada vanguardia (siglos XIX y XX) rompió alguna.`],
+[`Del cuaderno`,`Romper reglas no siempre es tirarlas. También es usarlas de otra manera, en diálogo con ellas.`],
+[`Analogía`,`Un músico primero aprende las escalas y después las rompe a propósito.`],
+[`Otras válidas`,`Impresionismo (luz y pincelada visible), Expresionismo (distorsión para emociones), Abstracción (sin figuras).`]]},
+{q:`Explica la diferencia entre el Cubismo y el Surrealismo. Menciona un artista representativo de cada movimiento.`,
+a:[`El Cubismo cambia la forma: rompe los objetos en figuras geométricas y los muestra desde varias perspectivas a la vez. Su artista representativo es Pablo Picasso.`,
+`El Surrealismo cambia el contenido: pinta sueños, el inconsciente e imágenes sin lógica, aunque a veces se vean realistas. Su artista representativo es Salvador Dalí.`],
+r:[[`Truco`,`Cubismo = CÓMO se ve (la forma). Surrealismo = QUÉ se ve (los sueños).`],
+[`Analogía`,`El Cubismo es desdoblar una caja de cereal y ver todas sus caras a la vez. El Surrealismo es pintar con mucho detalle el sueño raro que tuviste anoche.`],
+[`Obras`,`Picasso, <i>Las señoritas de Avignon</i> (1907). Dalí, <i>La persistencia de la memoria</i> (1931).`]]},
+{q:`Menciona a un Artista Contemporáneo que utilizó el arte para comunicar una problemática social o generar una reflexión en la comunidad.`,
+a:[`Olafur Eliasson. En su obra <i>Ice Watch</i> llevó bloques de hielo de glaciares de Groenlandia a plazas de ciudades como Copenhague y París y los dejó derretirse frente a la gente. Así cualquiera podía ver y tocar el cambio climático mientras el hielo desaparecía.`],
+r:[[`Ya lo conoces`,`Es la tercera obra del proyecto del museo, “Del sueño al deshielo”.`],
+[`Cómo armarla`,`Artista + obra + problema social + cómo hace reflexionar a la gente.`],
+[`Otras válidas`,`Banksy (grafitis sobre la guerra y el consumo), Ai Weiwei (refugiados y derechos humanos), Doris Salcedo (la violencia en Colombia).`]]},
+{q:`¿Qué es la Curaduría artística y por qué es importante seleccionar y relacionar las obras antes de presentarlas en una exposición?`,
+a:[`La curaduría es el trabajo de elegir, ordenar y relacionar obras alrededor de un tema para presentarlas en una exposición, y de escribir los textos que guían al público.`,
+`Es importante porque el orden y la relación entre las obras crean una historia. Por ejemplo, Rousseau, Hokusai y Eliasson juntos muestran cómo pasamos de idealizar la naturaleza a respetarla y después a preocuparnos por ella.`],
+r:[[`Analogía`,`Curar es armar una playlist. Las mismas canciones en otro orden cuentan otra historia, y una que no encaja rompe el ambiente.`],
+[`Por qué relacionar`,`Una obra sola dice algo. Varias juntas dialogan, y el público entiende una idea más grande.`],
+[`Del proyecto`,`Título de la colección + tres obras + texto curatorial + por qué tu propuesta es mejor.`]]}
+];
+
+const P2=[
+{q:`<b>Denotación:</b> Describe tres elementos que observas literalmente de la pintura.`,
+a:[`1) Dos mujeres iguales (las dos son Frida) sentadas en una banca, tomadas de la mano.`,`2) Sus corazones se ven por fuera del pecho y están unidos por una vena.`,`3) Detrás hay un cielo con nubes grises y oscuras.`,`<span style="color:var(--mute)">También valen: una sostiene unas tijeras de cirugía y hay sangre en su vestido blanco; la otra tiene un retrato pequeño en la mano.</span>`],
+r:[[`Qué es`,`Solo lo que se ve. Descríbela como si se la contaras por teléfono a alguien que no puede verla.`],
+[`Trampa`,`Nada de emociones ni significados (“se ve triste”, “representa su dolor”). Eso es connotación y va en la pregunta 4.`],
+[`Cómo`,`Sustantivos y lugares: quién está, qué tiene, dónde está.`]]},
+{q:`<b>Forma:</b> Menciona dos elementos visuales que destaquen en la composición.`,
+a:[`1) El contraste de color: un vestido es blanco y el otro azul y verde, y la vena roja une a las dos figuras.`,`2) La composición simétrica: las dos están sentadas a la misma altura, como un reflejo en el espejo, frente a un fondo de nubes que llena el cuadro.`],
+r:[[`Qué es`,`Forma = cómo está hecha la imagen: color, línea, composición, fondo.`],
+[`De la clase`,`Fondo: cielo nublado y atmósfera inquietante. Color: contrastes entre vestidos, piel y fondo. Composición: dos figuras sentadas y tomadas de la mano.`],
+[`Detalle fino`,`La vena funciona como una línea que lleva tu mirada de un corazón al otro.`]]},
+{q:`<b>Técnica:</b> ¿Qué técnica y material utilizó la artista para realizar esta obra?`,
+a:[`Óleo sobre lienzo, es decir, pintura al óleo sobre tela. Es un cuadro grande, de unos 1.73 m por lado, así que las figuras son casi de tamaño real.`],
+r:[[`Diferencia`,`Técnica = cómo se aplicó (pintura al óleo). Material = sobre qué y con qué (lienzo, pigmentos en aceite).`],
+[`Cómo reconocerlo`,`Colores intensos con brillo, mezclas suaves en la piel y detalles muy finos, como el encaje del vestido.`],
+[`Dato extra`,`Está en el Museo de Arte Moderno de la Ciudad de México.`]]},
+{q:`<b>Connotación:</b> ¿Qué significado o idea podrían representar las dos figuras y la conexión entre sus corazones?`,
+a:[`Las dos figuras podrían ser dos partes de la identidad de Frida: a la izquierda la Frida europea, con vestido blanco de estilo victoriano (por su padre alemán), y a la derecha la Frida mexicana, vestida de tehuana (por su madre mexicana).`,
+`La vena que une sus corazones muestra que comparten una sola vida y no se pueden separar. Lo pintó en 1939, cuando se divorció de Diego Rivera: la Frida europea tiene el corazón abierto y sangra, y la mexicana sostiene un retrato de Diego de niño. Se toma de la mano a sí misma, como si se acompañara en su soledad.`],
+r:[[`Qué es`,`Lo que la imagen podría significar. La pregunta dice “podrían”: hay varias respuestas válidas, pero cada idea tiene que apoyarse en algo que se ve.`],
+[`Fórmula`,`Elemento visible → posible significado. Vena → una sola vida. Tijeras que cortan la vena → intento de cortar un lazo, dolor. Manos unidas → se apoya en sí misma.`],
+[`El contexto ayuda`,`El divorcio de Diego Rivera, su padre alemán y su madre mexicana.`]]},
+{q:`<b>Interpretación:</b> Si tuvieras que incluir esta pintura en una exposición titulada “Las múltiples formas de construir nuestra identidad”, ¿por qué la seleccionarías?`,
+a:[`La elegiría porque muestra que una sola persona puede tener varias identidades al mismo tiempo. Frida se pinta dos veces, una europea y una mexicana, y las une con la misma vena y tomadas de la mano.`,
+`Eso dice que nuestra identidad se construye con la herencia familiar, la cultura, la ropa que elegimos y lo que vivimos, y que esas partes conviven en vez de pelearse.`],
+r:[[`Usa el título`,`“Múltiples formas” → hay dos Fridas. “Construir” → ropa, cultura, herencia y relaciones son piezas que se juntan. “Identidad” → quién soy.`],
+[`Estructura`,`Tesis (la elegiría porque…) + evidencia de la pintura + conexión con el tema de la exposición.`],
+[`Conexión extra`,`Es curaduría: estás eligiendo una obra porque dialoga con un tema (pregunta 10 de la Parte I).`]]}
+];
+
+const P3=[
+{q:`¿Qué característica identifica al Barroco?`,o:[[`La eliminación de toda representación figurativa.`,`Eso es la Abstracción, del siglo XX.`],[`El dramatismo, el contraste de luces y sombras y la teatralidad.`,`Barroco (siglo XVII): escenas como de teatro, con luz fuerte contra la oscuridad. Piensa en Caravaggio.`],[`La representación exclusiva de figuras geométricas.`,`“Exclusiva” es palabra trampa, y suena a abstracción geométrica.`]],c:1},
+{q:`¿Qué movimiento artístico buscaba representar diferentes perspectivas y fragmentar las formas?`,o:[[`Cubismo.`,`Picasso: varias perspectivas a la vez, formas geométricas.`],[`Impresionismo.`,`Busca luz y color con pincelada visible (Monet). No fragmenta.`],[`Romanticismo.`,`Emoción y naturaleza intensa, siglo XIX. Tampoco fragmenta.`]],c:0},
+{q:`¿Qué caracteriza al Pop Art?`,o:[[`El rechazo de las imágenes de la vida cotidiana.`,`Es lo contrario: el Pop ama lo cotidiano.`],[`La incorporación de imágenes de publicidad, productos y cultura popular.`,`Warhol y sus latas de sopa, Lichtenstein y sus cómics.`],[`La recuperación de las proporciones clásicas.`,`Eso busca el arte de Grecia y el Renacimiento.`]],c:1},
+{q:`Explora los sueños, el inconsciente y las imágenes irracionales.`,o:[[`Surrealismo`,`Palabra pista: sueños. Dalí.`],[`Dadaísmo`,`Provocación y absurdo, no sueños (es la siguiente).`],[`Expresionismo`,`Emociones con formas distorsionadas (es la 6).`]],c:0},
+{q:`Cuestiona las convenciones del arte mediante la provocación y el absurdo.`,o:[[`Surrealismo`,`Explora la mente y los sueños; no busca provocar.`],[`Dadaísmo`,`Palabras pista: provocación y absurdo. Duchamp puso un urinario en una exposición.`],[`Romanticismo.`,`Busca emoción, no burlarse del arte.`]],c:1},
+{q:`Expresa emociones y sentimientos mediante la distorsión de las formas.`,o:[[`Cubismo.`,`También deforma, pero por geometría y perspectiva, no por emoción.`],[`Impresionismo.`,`Le importa la luz, no distorsionar.`],[`Expresionismo`,`Palabras pista: emociones + distorsión. Munch, <i>El grito</i>.`]],c:2},
+{q:`¿Cuál era una de las principales funciones del arte en las civilizaciones antiguas?`,o:[[`Representar creencias religiosas y acontecimientos`,`Egipto, Grecia, Roma, Mesoamérica: dioses, gobernantes, batallas.`],[`Crear exclusivamente objetos decorativos`,`“Exclusivamente” es trampa casi siempre.`],[`Producir imágenes para publicidad`,`La publicidad es del siglo XX (Pop Art).`]],c:0},
+{q:`Realizaban pinturas rupestres con pigmentos minerales.`,o:[[`Egipcio`,`Pintaban tumbas y templos, no cuevas.`],[`Griego`,`Templos y esculturas de mármol.`],[`Paleolítico`,`Rupestre = en roca, en cuevas. Altamira y Lascaux.`]],c:2},
+{q:`El ser humano era considerado “la medida de todas las cosas”.`,o:[[`Neolítico`,`Vida agrícola y sedentaria; no es esta idea.`],[`Egipcio`,`El centro eran el faraón y los dioses.`],[`Griego`,`Antropocentrismo: edificios a escala humana, armónicos.`]],c:2},
+{q:`Estrecha relación con la religión, el faraón y la vida después de la muerte.`,o:[[`Egipcio`,`Palabra pista: faraón. Pirámides y tumbas.`],[`Griego`,`Su centro era el ser humano.`],[`Paleolítico`,`No había faraones ni reinos.`]],c:0}
+];
+
+const why=r=>r.map(([l,t])=>`<p><span class="lab">${l}.</span> ${t}</p>`).join('');
+const open=(q,i)=>`<article class="card q"><h3><span class="n">${i+1}</span><span>${q.q}</span></h3><div class="ans">${q.a.map(p=>`<p>${p}</p>`).join('')}</div><div class="why">${why(q.r)}</div></article>`;
+const mc=(q,i)=>`<article class="card q"><h3><span class="n">${i+1}</span><span>${q.q}</span></h3><div class="opts">${q.o.map(([t,w],j)=>`<div class="opt${j===q.c?' ok':''}"><b>${'ABC'[j]})</b> ${t}<small>${w}</small></div>`).join('')}</div></article>`;
+const clues=[['sueños','Surrealismo'],['provocación, absurdo','Dadaísmo'],['distorsión + emoción','Expresionismo'],['perspectivas, fragmentar','Cubismo'],['publicidad, productos','Pop Art'],['luces y sombras, drama','Barroco'],['cuevas, rupestre','Paleolítico'],['faraón, más allá','Egipcio'],['medida de todas las cosas','Griego']];
+
+$('#exam').innerHTML=`
+<section class="part"><h2>I. Responde con tus palabras</h2><p>20 puntos. Explica tus ideas y usa ejemplos.</p>${P1.map(open).join('')}</section>
+<section class="part"><h2>II. Análisis visual</h2><div class="frida"><p style="margin:0"><i>Las dos Fridas</i> (1939), Frida Kahlo</p><span>10 puntos</span></div>
+<p class="only-r">Las cinco preguntas son una escalera: primero ves, luego explicas cómo está hecha, luego interpretas. Está dibujada en <a href="#entender">Entender</a>.</p>${P2.map(open).join('')}</section>
+<section class="part"><h2>III. Opción múltiple</h2><p>10 puntos.</p>
+<div class="card only-r"><p style="margin:0"><span class="lab">Busca la palabra pista.</span> Casi todas las preguntas traen una palabra que delata la respuesta. Y desconfía de “exclusivamente” y “toda”.</p><ul class="keys">${clues.map(([k,v])=>`<li>${k} → <b>${v}</b></li>`).join('')}</ul></div>
+${P3.map(mc).join('')}</section>`;
+
+/* ---------- Entender ---------- */
+const G={
+museo:'<path d="M6 18 24 7l18 11Z"/><path d="M11 22v15M19 22v15M29 22v15M37 22v15M6 41h36"/>',
+comunidad:'<circle cx="13" cy="18" r="4.5"/><circle cx="35" cy="18" r="4.5"/><circle cx="24" cy="14" r="5"/><path d="M4 37c1-7 4-11 9-11 3 0 5 1 6 3M44 37c-1-7-4-11-9-11-3 0-5 1-6 3M14 41c1-8 5-12 10-12s9 4 10 12"/>',
+ruptura:'<path d="M7 8h15l-4 9 6 6-4 17H7Z"/><path d="M29 8h12v32H27l4-14-6-6Z"/>',
+mano:'<path d="M17 42c-4-4-8-9-10-14l3-1 6 6V11a2.5 2.5 0 0 1 5 0v12V8a2.5 2.5 0 0 1 5 0v15V10a2.5 2.5 0 0 1 5 0v14-9a2.5 2.5 0 0 1 5 0v15c0 6-3 11-7 15Z"/>',
+egipto:'<path d="M4 41 22 11l18 30Z"/><path d="M22 11l7 30"/><circle cx="39" cy="10" r="4"/>',
+grecia:'<path d="M9 9h30M12 13h24M15 13v24M21 13v24M27 13v24M33 13v24M11 37h26M8 41h32"/>',
+roma:'<path d="M8 41V18h32v23M16 41V31a8 8 0 0 1 16 0v10M5 12h38M8 18v-6M40 18v-6"/>',
+meso:'<path d="M4 41h40M8 41v-7h32v7M12 34v-7h24v7M16 27v-7h16v7M20 20v-6h8v6M24 14V7"/>',
+imp:'',
+post:'<path d="M24 24a3 3 0 1 1 3 3a6 6 0 1 1-6-6a9 9 0 1 1 9 9a12 12 0 1 1-12-12a15 15 0 1 1 15 15"/>',
+exp:'<path d="M6 14c6-6 10 6 16 0s10 6 20-2M6 26c6-8 12 8 18-2s12 6 18 0M6 38c5-5 12 4 16-1s14 5 20-3"/>',
+cub:'<path d="M8 14 24 6l16 8v20l-16 8-16-8Z"/><path d="M8 14l16 8 16-8M24 22v20M8 34l12-10M40 24l-12 6"/>',
+fut:'<path d="M6 14h14M4 24h20M6 34h14"/><path d="M24 12l12 12-12 12M32 12l12 12-12 12"/>',
+abs:'<circle cx="15" cy="15" r="8"/><path d="M27 40l8-16 8 16Z"/><path d="M6 41 21 27"/>',
+sur:'<path d="M4 28c8-10 32-10 40 0-8 10-32 10-40 0Z"/><circle cx="24" cy="28" r="5"/><path d="M37 5a6 6 0 1 0 6 8 5 5 0 0 1-6-8Z"/>',
+dada:'<path d="M8 12l12-3 3 12-12 3Z"/><circle cx="35" cy="15" r="6"/><path d="M6 38l34-8M15 29l5 13"/>',
+pop:'<path d="M5 9h38v23H21l-9 8v-8H5Z"/>'
+};
+{let s=7,d='';const rnd=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<26;i++)d+=`<circle cx="${(6+rnd()*36).toFixed(1)}" cy="${(6+rnd()*36).toFixed(1)}" r="${(1.6+rnd()*2.4).toFixed(1)}" fill="currentColor" stroke="none" opacity="${(.35+rnd()*.65).toFixed(2)}"/>`;G.imp=d;
+let p='';for(let y=14;y<=28;y+=5)for(let x=11;x<=38;x+=5)p+=`<circle cx="${x}" cy="${y}" r="1.6" fill="currentColor" stroke="none"/>`;G.pop+=p;}
+const svg=k=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${G[k]}</svg>`;
+const tile=([k,h,p,w])=>`<div class="tile">${svg(k)}<h4>${h}</h4><p>${p}</p>${w?`<p class="who">${w}</p>`:''}</div>`;
+const terms=t=>`<dl class="terms">${t.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+const ana=t=>`<div class="ana"><p><span class="lab">Analogía.</span> ${t}</p></div>`;
+
+$('#v-entender').innerHTML=`
+<section class="card unit"><h2>1. ¿Quién decide qué es arte?</h2>
+<p class="one">Una obra no necesita ser bella, cara ni estar en un museo para ser arte. Depende de quién la valora y desde dónde.</p>
+<div class="trio">${[['museo','Arte canónico','Lo reconocen y legitiman las instituciones: museos, academias, libros.','Ej. la Mona Lisa'],['comunidad','Arte popular','Nace de las prácticas, la identidad y los saberes de una comunidad.','Ej. alebrijes, papel picado'],['ruptura','Arte disruptivo','Cuestiona las reglas, los materiales o las instituciones del arte.','Ej. la Fuente de Duchamp']].map(tile).join('')}</div>
+${ana('Es como la música. Hay la que pasa la radio oficial (canónico), la que tu familia canta en las fiestas (popular) y la canción que rompe todas las reglas de su género (disruptivo).')}
+${terms([['Hegemonía cultural','Cuando los valores e ideas de un grupo se imponen sobre los de otros.'],['Juicio estético','Valorar una obra con razones, no solo con “me gusta”.']])}
+</section>
+
+<section class="card unit"><h2>2. El arte como reflejo de las civilizaciones</h2>
+<p class="one">Lo que una civilización hizo nos cuenta lo que creía y cómo vivía.</p>
+<div class="line">${[['mano','Paleolítico','Pinturas rupestres en cuevas, con pigmentos minerales.'],['egipto','Egipto','Religión, faraón y vida después de la muerte.'],['grecia','Grecia','El ser humano, medida de todas las cosas.'],['roma','Roma','Propaganda para legitimar al emperador.'],['meso','Mesoamérica','Cosmovisión: universo, dioses, tiempo cíclico.']].map(([k,h,p])=>`<div class="stop"><div class="dot">${svg(k)}</div><div><h4>${h}</h4><p>${p}</p></div></div>`).join('')}</div>
+${ana('El arte es la selfie de una civilización. No dice todo, pero muestra lo que querían que se viera.')}
+${terms([['Paleolítico vs. Neolítico','Cambia la forma de vida (nómada → sedentaria), la economía (caza y recolección → agricultura) y las herramientas (piedra tallada → pulida).'],['Mesoamérica','Va en paralelo, en América. Sus pirámides siguen al sol y al calendario.']])}
+</section>
+
+<section class="card unit"><h2>3. Arte y poder</h2>
+<p class="one">Una obra puede parecer neutral y aun así transmitir una postura política o una ideología.</p>
+${terms([['Muralismo mexicano','Arte, identidad, discurso político, memoria histórica y crítica social en muros públicos. Diego Rivera, Orozco, Siqueiros.'],['Mecenazgo','El apoyo económico y material que recibe un artista para hacer su obra.'],['Imaginario social','Las ideas, imágenes y valores que comparte una sociedad.'],['Propaganda','Comunicación hecha para influir en lo que piensa y hace el público.']])}
+${ana('El mecenas es el patrocinador; la propaganda, el anuncio. Pregúntate siempre quién pagó la obra y qué quería que pensaras.')}
+</section>
+
+<section class="card unit"><h2>4. La ruptura: las vanguardias</h2>
+<p class="one">En los siglos XIX y XX los artistas dejan de copiar la realidad y buscan otras formas de mostrarla.</p>
+<div class="trio">${[['imp','Impresionismo','Luz, color y pincelada visible.','Claude Monet'],['post','Postimpresionismo','Color intenso y pincelada expresiva.','Vincent van Gogh'],['exp','Expresionismo','Distorsión para expresar emociones.','Edvard Munch'],['cub','Cubismo','Fragmentación geométrica y muchas perspectivas.','Pablo Picasso'],['fut','Futurismo','Movimiento, velocidad y dinamismo.','Umberto Boccioni'],['abs','Abstracción','Color, línea y forma sin figuras.','Wassily Kandinsky'],['sur','Surrealismo','Sueños, inconsciente, imágenes oníricas.','Salvador Dalí'],['dada','Dadaísmo','Provocación y absurdo contra el arte.','Marcel Duchamp'],['pop','Pop Art','Publicidad, productos, cultura popular.','Andy Warhol']].map(tile).join('')}</div>
+${ana('Como un músico que domina las escalas y luego las rompe a propósito. Del cuaderno: innovar no siempre es destruir las reglas; a veces es dialogar con ellas.')}
+</section>
+
+<section class="card unit"><h2>Cómo leer una obra</h2>
+<p class="one">La escalera de la Parte II y del proyecto del museo. Como un detective: primero miras, luego juntas pistas, al final das tu veredicto.</p>
+<div class="stairs">${[['Denotación','¿Qué veo, literalmente?','Dos Fridas sentadas, corazones unidos por una vena.'],['Forma','¿Cómo está hecha la imagen?','Simetría, contraste de vestidos, cielo de tormenta.'],['Técnica','¿Con qué y cómo se hizo?','Óleo sobre lienzo.'],['Connotación','¿Qué podría significar?','Dos identidades que comparten una vida.'],['Interpretación','¿Qué concluyo yo, y por qué?','La identidad se construye con varias partes.'],['Curaduría','¿Con qué otras obras dialoga?','Una exposición sobre la identidad.']].map(([a,b,c])=>`<div class="step"><b>${a}</b><div><p>${b}</p><p>${c}</p></div></div>`).join('')}</div>
+</section>`;
+
+/* ---------- Repasar ---------- */
+const C=[
+['Arte canónico','Obras reconocidas y legitimadas por instituciones (museos, academias) y narrativas culturales.'],
+['Arte popular','Nace de las prácticas, identidades y saberes de comunidades y grupos sociales.'],
+['Arte disruptivo','Propuestas que cuestionan las convenciones, lenguajes, materiales o instituciones del arte.'],
+['Hegemonía cultural','Predominio de ciertos valores, ideas y expresiones culturales sobre otras.'],
+['Juicio estético','Valoración razonada de una manifestación artística.'],
+['Paleolítico vs. Neolítico','Cambia la forma de vida, la economía y las herramientas.'],
+['Arte egipcio','Religión, el faraón y la vida después de la muerte.'],
+['Arte griego','Antropocentrismo: el ser humano es la medida de todas las cosas.'],
+['Arte romano','Propaganda política para legitimar el poder imperial.'],
+['Cosmovisión mesoamericana','Cómo concebían el universo, el tiempo cíclico, los dioses y la naturaleza, en arte y arquitectura.'],
+['Muralismo mexicano','Arte, identidad, discurso político, memoria histórica y crítica social. Rivera, Orozco, Siqueiros.'],
+['Mecenazgo','Apoyo económico y material que reciben los artistas para hacer sus obras.'],
+['Imaginario social','Ideas, imágenes, valores y representaciones que comparte una sociedad.'],
+['Propaganda','Comunicación orientada a influir en las ideas y el comportamiento del público.'],
+['Impresionismo','Claude Monet. Luz, color y pincelada visible.'],
+['Postimpresionismo','Vincent van Gogh. Color intenso y pincelada expresiva.'],
+['Expresionismo','Edvard Munch. Distorsión para expresar emociones.'],
+['Cubismo','Pablo Picasso. Fragmentación geométrica y múltiples perspectivas.'],
+['Futurismo','Umberto Boccioni. Movimiento, velocidad y dinamismo.'],
+['Abstracción','Wassily Kandinsky. Color, línea y forma sin representar figuras.'],
+['Surrealismo','Salvador Dalí. Sueños, inconsciente e imágenes oníricas.'],
+['Dadaísmo','Cuestiona el arte con provocación y absurdo. Marcel Duchamp.'],
+['Pop Art','Publicidad, productos y cultura popular. Andy Warhol.'],
+['Barroco','Dramatismo, contraste de luces y sombras, teatralidad.'],
+['¿Dónde se pintaba con pigmentos minerales en cuevas?','En el Paleolítico (pinturas rupestres).'],
+['Función del arte en la Edad Media','Enseñar la religión a gente que no sabía leer. Ej. vitrales de catedrales góticas.'],
+['Tres artistas del Renacimiento','Leonardo da Vinci, Miguel Ángel y Rafael.'],
+['Denotación','Lo que se ve literalmente, sin interpretar.'],
+['Forma','Los elementos visuales: color, línea, composición, fondo.'],
+['Connotación','Lo que la obra podría significar.'],
+['Curaduría','Elegir, ordenar y relacionar obras para contar una idea en una exposición.'],
+['Las dos Fridas: año y técnica','1939, óleo sobre lienzo.'],
+['Ice Watch','Olafur Eliasson. Hielo de Groenlandia derritiéndose en plazas: el cambio climático a la vista.']
+];
+const KEY='guia-arte-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const lvl=i=>(st[i]&&st[i].b)||0;
+let queue=[],shown=false,done=0,total=0,armed=false;
+const round=()=>{const ids=C.map((_,i)=>i).sort(()=>Math.random()-.5).sort((a,b)=>lvl(a)-lvl(b)||((st[a]&&st[a].t)||0)-((st[b]&&st[b].t)||0));queue=ids.slice(0,10);total=queue.length;done=0;shown=false;render()};
+const stats=()=>{let n=0,l=0,d=0;C.forEach((_,i)=>{const b=lvl(i);b===0?n++:b>=4?d++:l++});return[n,l,d]};
+const prog=()=>{const [n,l,d]=stats(),t=C.length,cols=['var(--line)','var(--gold)','var(--green)'];
+$('#prog').innerHTML=[n,l,d].map((v,i)=>`<i style="width:${v/t*100}%;background:${cols[i]}"></i>`).join('');
+$('#legend').innerHTML=[['Nuevas',n],['Aprendiendo',l],['Dominadas',d]].map(([a,v],i)=>`<span style="--c:${cols[i]}">${a}: ${v}</span>`).join('')};
+const render=()=>{prog();const fc=$('#fc');
+if(!queue.length){const [n,l,d]=stats();fc.innerHTML=`<p class="front">Ronda terminada</p><p class="back">Llevas ${d} de ${C.length} dominadas. Cada ronda empieza por las que menos sabes.</p><div class="btns"><button class="btn" id="go">Otra ronda</button></div><div class="btns"><button class="btn link" id="reset">${armed?'Toca otra vez para borrar tu avance':'Reiniciar avance'}</button></div>`;return}
+const i=queue[0],[f,b]=C[i];
+fc.innerHTML=`<p class="count">${done+1} de ${total}${lvl(i)?'':' · nueva'}</p><p class="front">${f}</p>${shown?`<p class="back">${b}</p><div class="btns"><button class="btn soft" id="no">Otra vez</button><button class="btn" id="yes">La sabía</button></div>`:`<div class="btns"><button class="btn" id="show">Mostrar respuesta</button></div>`}`};
+const grade=ok=>{const i=queue.shift(),s=st[i]||{b:0,t:0};s.t=Date.now();
+if(ok){s.b=Math.min(4,s.b+1);done++}else{s.b=1;queue.splice(Math.min(2,queue.length),0,i)}
+st[i]=s;save();shown=false;render()};
+$('#fc').addEventListener('click',e=>{const id=e.target.id;
+if(id==='show'){shown=true;render()}else if(id==='yes')grade(true);else if(id==='no')grade(false);
+else if(id==='go'){armed=false;round()}else if(id==='reset'){if(armed){st={};save();armed=false;round()}else{armed=true;render()}}});
+document.addEventListener('keydown',e=>{if($('#v-repasar').hidden||!queue.length||e.target.closest('input,textarea'))return;
+if(!shown&&(e.key===' '||e.key==='Enter')){e.preventDefault();shown=true;render()}else if(shown&&e.key==='1')grade(false);else if(shown&&e.key==='2')grade(true)});
+
+/* ---------- Vistas y modo ---------- */
+const setMode=m=>{document.body.dataset.mode=m;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));try{localStorage.setItem(KEY+'-m',m)}catch(e){}};
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+try{const m=localStorage.getItem(KEY+'-m');if(m==='a'||m==='r')setMode(m)}catch(e){}
+const route=()=>{const v=['examen','entender','repasar'].includes(location.hash.slice(1))?location.hash.slice(1):'examen';
+document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);
+document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+route();round();
+}
+</script>
+</body>
+</html>
